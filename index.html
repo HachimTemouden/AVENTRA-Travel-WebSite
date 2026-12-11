@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AVENTRA | Explore the Earth</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cesium.com/downloads/cesiumjs/releases/1.130/Build/Cesium/Widgets/widgets.css">
+</head>
+
+<body>
+
+    <header>
+        <a href="#home" class="logo">AVENTRA<span>.</span></a>
+
+        <nav id="mainNav">
+            <a href="#home">Home</a>
+            <a href="#vacation">Vacation Locations</a>
+            <a href="#destinations">Destinations</a>
+            <a href="#planner">Plan a Trip</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <button id="menuToggle">☰</button>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <p class="small-title">DISCOVER THE WORLD</p>
+            <h1>Explore the <span>Earth</span></h1>
+            <p>
+                Discover beautiful places and create
+                unforgettable travel experiences.
+            </p>
+            <a href="#explore" class="main-button">Start Exploring</a>
+        </div>
+    </section>
+
+    <!-- EXPLORE THE EARTH -->
+
+    <section id="explore" class="explore-section">
+
+        <div class="section-title">
+            <p>YOUR JOURNEY STARTS HERE</p>
+            <h2>Explore the Earth</h2>
+        </div>
+
+        <div class="map-search">
+            <input
+                type="text"
+                id="mapQuery"
+                list="placeOptions"
+                placeholder="Search for a city or country..."
+                autocomplete="off"
+            >
+            <button id="mapSearch">Search</button>
+        </div>
+
+        <div class="map-container">
+            <div id="cesiumContainer"></div>
+            <p id="mapLoading">Loading the Earth...</p>
+        </div>
+
+        <div class="map-controls">
+            <button id="zoomIn">+</button>
+            <button id="zoomOut">-</button>
+            <button id="mapMode">Switch to 2D</button>
+            <button id="resetGlobe">Reset Globe</button>
+        </div>
+
+        <div class="selected-place">
+            <h3 id="selectedName">Choose a destination</h3>
+            <button id="streetView">Explore Street View</button>
+        </div>
+
+        <div id="routeInfo" class="route-info"></div>
+
+    </section>
+
+    <!-- VACATION LOCATIONS -->
+
+    <section id="vacation" class="vacation-section">
+
+        <div class="section-title">
+            <p>FIND YOUR PERFECT ESCAPE</p>
+            <h2>Vacation Locations</h2>
+        </div>
+
+        <div class="vacation-list">
+
+            <div class="vacation-card">
+                <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=85" alt="Maldives">
+                <div class="card-info">
+                    <p>BEACH & ISLANDS</p>
+                    <h3>Maldives</h3>
+                    <span>Crystal-clear water and tropical beaches.</span>
+                    <button data-vacation-place="Maldives">Explore Location</button>
+                </div>
+            </div>
+
+            <div class="vacation-card">
+                <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=85" alt="Bali">
+                <div class="card-info">
+                    <p>BEACH & ISLANDS</p>
+                    <h3>Bali</h3>
+                    <span>Discover temples, beaches and green landscapes.</span>
+                    <button data-vacation-place="Bali">Explore Location</button>
+                </div>
+            </div>
+
+            <div class="vacation-card">
+                <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=85" alt="Swiss Alps">
+                <div class="card-info">
+                    <p>NATURE & MOUNTAINS</p>
+                    <h3>Swiss Alps</h3>
+                    <span>Beautiful mountains and peaceful scenery.</span>
+                    <button data-vacation-place="Swiss Alps">Explore Location</button>
+                </div>
+            </div>
+
+            <div class="vacation-card">
+                <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85" alt="Norway">
+                <div class="card-info">
+                    <p>NATURE & MOUNTAINS</p>
+                    <h3>Norway</h3>
+                    <span>Explore fjords and spectacular landscapes.</span>
+                    <button data-vacation-place="Norway">Explore Location</button>
+                </div>
+            </div>
+
+            <div class="vacation-card">
+                <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=900&q=85" alt="Santorini">
+                <div class="card-info">
+                    <p>ROMANTIC GETAWAYS</p>
+                    <h3>Santorini</h3>
+                    <span>Enjoy white houses and beautiful sea views.</span>
+                    <button data-vacation-place="Santorini">Explore Location</button>
+                </div>
+            </div>
+
+            <div class="vacation-card">
+                <img src="https://images.unsplash.com/photo-1514890547357-a9ee288728e0?auto=format&fit=crop&w=900&q=85" alt="Venice">
+                <div class="card-info">
+                    <p>ROMANTIC GETAWAYS</p>
+                    <h3>Venice</h3>
+                    <span>Discover canals and historic architecture.</span>
+                    <button data-vacation-place="Venice">Explore Location</button>
+                </div>
+            </div>
+
+            <div class="vacation-card">
+                <img src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=900&q=85" alt="Marrakech">
+                <div class="card-info">
+                    <p>CULTURE & ADVENTURE</p>
+                    <h3>Marrakech</h3>
+                    <span>Experience Moroccan culture and traditions.</span>
+                    <button data-vacation-place="Marrakech">Explore Location</button>
+                </div>
+            </div>
+
+            <div class="vacation-card">
+                <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=900&q=85" alt="Istanbul">
+                <div class="card-info">
+                    <p>CULTURE & ADVENTURE</p>
+                    <h3>Istanbul</h3>
+                    <span>Explore a city between two continents.</span>
+                    <button data-vacation-place="Istanbul">Explore Location</button>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- POPULAR DESTINATIONS -->
+
+    <section id="destinations" class="destinations-section">
+
+        <div class="section-title">
+            <p>PLACES TO DISCOVER</p>
+            <h2>Popular Destinations</h2>
+        </div>
+
+        <div class="destination-list">
+
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?auto=format&fit=crop&w=900&q=85" alt="Marrakech">
+                <div class="card-info">
+                    <h3>Marrakech</h3>
+                    <p>Morocco</p>
+                    <button data-place="Marrakech">Explore</button>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=85" alt="Paris">
+                <div class="card-info">
+                    <h3>Paris</h3>
+                    <p>France</p>
+                    <button data-place="Paris">Explore</button>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=900&q=85" alt="Tokyo">
+                <div class="card-info">
+                    <h3>Tokyo</h3>
+                    <p>Japan</p>
+                    <button data-place="Tokyo">Explore</button>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=85" alt="Bali">
+                <div class="card-info">
+                    <h3>Bali</h3>
+                    <p>Indonesia</p>
+                    <button data-place="Bali">Explore</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+
+    <section class="features-section">
+
+        <div class="section-title">
+            <p>TRAVEL DIFFERENTLY</p>
+            <h2>Discover More With AVENTRA</h2>
+        </div>
+
+        <div class="features-list">
+            <div class="feature">
+                <h3>Explore</h3>
+                <p>Discover destinations around the world.</p>
+            </div>
+
+            <div class="feature">
+                <h3>Plan</h3>
+                <p>Organize your next travel experience.</p>
+            </div>
+
+            <div class="feature">
+                <h3>Discover</h3>
+                <p>Find new places and amazing experiences.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRIP PLANNER -->
+
+    <section id="planner" class="planner-section">
+
+        <div class="section-title">
+            <p>MAKE IT HAPPEN</p>
+            <h2>Plan Your Trip</h2>
+        </div>
+
+        <form id="plannerForm">
+
+            <label for="planDestination">Destination</label>
+            <input type="text" id="planDestination" list="placeOptions"
+                placeholder="Where do you want to go?"
+                autocomplete="off" required>
+
+            <label for="planDate">Travel Date</label>
+            <input type="date" id="planDate" required>
+
+            <label for="planTravelers">Number of Travelers</label>
+            <input type="number" id="planTravelers" min="1" value="1" required>
+
+            <label for="planStyle">Travel Style</label>
+            <select id="planStyle">
+                <option value="Adventure">Adventure</option>
+                <option value="Relaxation">Relaxation</option>
+                <option value="Culture">Culture</option>
+                <option value="Family">Family</option>
+            </select>
+
+            <button type="submit">Save My Trip</button>
+        </form>
+
+        <p id="plannerMessage"></p>
+
+        <div class="saved-trips">
+            <h3>My Trips</h3>
+            <p id="tripCount">0 saved trips</p>
+            <div id="tripList"></div>
+        </div>
+
+    </section>
+
+    <!-- SERVICES -->
+
+    <section id="services" class="services-section">
+
+        <div class="section-title">
+            <p>TRAVEL MADE SIMPLE</p>
+            <h2>Travel Services</h2>
+        </div>
+
+        <div class="services-list">
+
+            <div class="service-card">
+                <h3>Flights</h3>
+                <p>Search for flights around the world.</p>
+
+                <form id="flightForm">
+                    <label for="flightFrom">From</label>
+                    <input type="text" id="flightFrom" list="placeOptions"
+                        placeholder="Departure city" autocomplete="off" required>
+
+                    <label for="flightTo">To</label>
+                    <input type="text" id="flightTo" list="placeOptions"
+                        placeholder="Destination city" autocomplete="off" required>
+
+                    <label for="flightDate">Departure Date</label>
+                    <input type="date" id="flightDate" required>
+
+                    <button type="submit">Search Flights</button>
+                </form>
+            </div>
+
+            <div class="service-card">
+                <h3>Hotels</h3>
+                <p>Find accommodation for your next trip.</p>
+
+                <form id="hotelForm">
+                    <label for="hotelCity">Destination</label>
+                    <input type="text" id="hotelCity" list="placeOptions"
+                        placeholder="City or destination" autocomplete="off" required>
+
+                    <label for="hotelCheckin">Check-in</label>
+                    <input type="date" id="hotelCheckin" required>
+
+                    <label for="hotelCheckout">Check-out</label>
+                    <input type="date" id="hotelCheckout" required>
+
+                    <label for="hotelGuests">Guests</label>
+                    <input type="number" id="hotelGuests" min="1" value="2" required>
+
+                    <button type="submit">Search Hotels</button>
+                </form>
+            </div>
+
+        </div>
+
+        <p id="toolMessage"></p>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section id="contact" class="contact-section">
+
+        <div class="section-title">
+            <p>GET IN TOUCH</p>
+            <h2>Contact Us</h2>
+        </div>
+
+        <form id="contactForm">
+            <input type="text" id="contactName" placeholder="Your name" required>
+            <input type="email" id="contactEmail" placeholder="Your email" required>
+            <textarea id="contactMessage" placeholder="Your message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+
+        <p id="contactStatus"></p>
+    </section>
+
+    <footer>
+        <h2>AVENTRA<span>.</span></h2>
+        <p>Discover the world. Create your journey.</p>
+        <p>© 2026 AVENTRA. All rights reserved.</p>
+    </footer>
+
+    <datalist id="placeOptions"></datalist>
+
+    <script src="https://cesium.com/downloads/cesiumjs/releases/1.130/Build/Cesium/Cesium.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
